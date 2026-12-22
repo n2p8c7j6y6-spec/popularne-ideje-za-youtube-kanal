@@ -1,0 +1,12 @@
+<!doctype html><meta charset=utf8><style>
+*{margin:0;box-sizing:border-box}body{width:1080px;height:1920px;background:#000;overflow:hidden;position:relative;font-family:Inter;color:#fff}
+canvas,svg.fg{position:absolute;left:0;top:0}.fg{z-index:2}
+#cap{position:absolute;left:60px;width:960px;top:1165px;text-align:center;font:900 80px/1.08 Inter;letter-spacing:-2px;z-index:5;text-transform:uppercase}
+#cap span{display:inline-block;margin:0 11px;-webkit-text-stroke:16px #000;paint-order:stroke fill;filter:drop-shadow(0 6px 10px #000a)}#cap .on{color:#ffd93b}
+#lab{position:absolute;top:112px;left:0;width:1080px;text-align:center;z-index:5}
+#lab b{display:block;font:900 100px/1 "Inter Display",Inter;letter-spacing:-3px;text-shadow:0 4px 26px #000}
+#lab i{display:inline-block;margin-top:14px;font:700 46px/1 Inter;font-style:normal;color:#ffd93b;text-shadow:0 3px 14px #000}
+.tag{position:absolute;z-index:4;font:800 40px/1 Inter;white-space:nowrap;text-shadow:0 2px 10px #000,0 0 4px #000}
+</style><script type=importmap>{"imports":{"three":"/node_modules/three/build/three.module.js"}}</script>
+<div id=gl></div><svg class=fg width=1080 height=1920 viewBox="0 0 1080 1920"></svg><div id=tags></div><div id=lab><b></b><i></i></div><div id=cap></div>
+<script type=module src=main.js></script>

@@ -1,0 +1,9 @@
+node_modules/
+venv/
+assets/
+tex/
+seg_*.mp4
+*.wav
+v[0-9].json
+shots/
+out/
