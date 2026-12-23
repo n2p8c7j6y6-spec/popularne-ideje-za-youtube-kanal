@@ -7,6 +7,7 @@ Ideje, prompt in izvorna koda za vesoljske »What if« YouTube Shorts.
 | [PROMPT.md](PROMPT.md) | prompt za nove videe, ki ga lahko kopiraš, in preverjene teme |
 | [OBJAVA.md](OBJAVA.md) | naslovi, opisi in pripeti komentarji za prve tri videe |
 | [video/](video) | koda, ki izdela videe: animacija, glas, glasba in podnapisi |
+| [.claude/skills/](.claude/skills) | skilli za Claude: `/chief-of-staff`, `/anatomy`, `/teach`, `/marketing-psychology`, `/last30days` |
 
 ## Prvi trije videi
 
