@@ -7,6 +7,8 @@ Ideje, prompt in izvorna koda za vesoljske »What if« YouTube Shorts.
 | [PROMPT.md](PROMPT.md) | prompt za nove videe, ki ga lahko kopiraš, in preverjene teme |
 | [OBJAVA.md](OBJAVA.md) | naslovi, opisi in pripeti komentarji za prve tri videe |
 | [video/](video) | koda, ki izdela videe: animacija, glas, glasba in podnapisi |
+| [roblox/RESEARCH.md](roblox/RESEARCH.md) | research za Roblox igro: žanr, zadržanje igralcev, zaslužek in predlog igre |
+| [roblox/PROMPTI.md](roblox/PROMPTI.md) | prompti in skilli za izdelavo igre s Claudom |
 
 ## Prvi trije videi
 
