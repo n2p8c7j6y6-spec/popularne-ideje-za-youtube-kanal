@@ -7,9 +7,11 @@ Razlogi za odločitve so v [RESEARCH.md](RESEARCH.md). Prompti še niso preizku�
 Igra nastane v **Roblox Studiu na računalniku** (Windows ali Mac). Telefon in seja v oblaku zanj nista dovolj.
 
 1. Namesti Roblox Studio in Claude Code (ali Claude Desktop).
-2. V Studiu odpri **Assistant → … → Settings → MCP Servers** in vklopi **Enable Studio as MCP server**.
-3. Pod **Quick connect** izberi Claude.
+2. V Studiu odpri **Assistant → … → Manage MCP Servers** in vklopi **Enable Studio as MCP server**.
+3. Razširi **Quick connect** in vklopi Claude Code ali Claude Desktop. Nato Clauda znova zaženi.
 4. V Claudu napiši: `List open Roblox Studio instances.` Če najde tvoj projekt, povezava deluje.
+
+Povezani Claude lahko bere in spreminja vse projekte, ki jih lahko odpreš v Studiu, ne samo trenutno odprtega.
 
 ## 2. Skilli z GitHuba
 
