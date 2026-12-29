@@ -1,10 +1,10 @@
 # Prompti in skilli za izdelavo igre
 
-Razlogi za odločitve so v [RESEARCH.md](RESEARCH.md). Prompti še niso preizkušeni v Roblox Studiu.
+Razlogi za odločitve so v [RESEARCH.md](RESEARCH.md). **Prva različica igre je že v mapi [igra](igra/README.md)**, zato prompti nadaljujejo od tam. V Roblox Studiu še niso preizkušeni.
 
 ## 1. Kaj potrebuješ
 
-Igra nastane v **Roblox Studiu na računalniku** (Windows ali Mac). Telefon in seja v oblaku zanj nista dovolj.
+Za preizkus, 3D modele in objavo potrebuješ **Roblox Studio na računalniku** (Windows ali Mac).
 
 1. Namesti Roblox Studio in Claude Code (ali Claude Desktop).
 2. V Studiu odpri **Assistant → … → Manage MCP Servers** in vklopi **Enable Studio as MCP server**.
@@ -13,23 +13,16 @@ Igra nastane v **Roblox Studiu na računalniku** (Windows ali Mac). Telefon in s
 
 Povezani Claude lahko bere in spreminja vse projekte, ki jih lahko odpreš v Studiu, ne samo trenutno odprtega.
 
-## 2. Skilli z GitHuba
+## 2. Skilli so že v projektu
 
-| Paket | Vsebina | Mnenje |
-|---|---|---|
-| [RoDesignerAI/roblox-skills](https://github.com/RoDesignerAI/roblox-skills) | 27 skillov: potek izdelave, raziskava trga, videz s kockicami, efekti, objava | **Začni s tem.** Najbolj uporaben in posodobljen 29. 12. 2026. Mestoma oglašuje svoj plačljivi dodatek, ki ga ne potrebuješ |
-| [nonlooped/roblox-suite](https://github.com/nonlooped/roblox-suite) | 17 skillov: shranjevanje, omrežje, nakupi, testi | Dober za kodo |
-| [MSayib/roblox-dev-skill](https://github.com/MSayib/roblox-dev-skill) | En skill za strog Luau in varnost | Lažja možnost |
-| [AshExplained/roblox-skills](https://github.com/AshExplained/roblox-skills) | 40 kratkih skillov | Bolj splošen, zadnjič posodobljen julija |
+V mapi `.claude/skills` je 31 skillov. Claude jih naloži sam, ko odpreš ta projekt; ničesar ti ni treba nameščati.
 
-Namesti samo prvega. Če se pri kodi zatakne, dodaj drugega. Več paketov hkrati si lahko nasprotuje.
+| Paket | Kaj je noter |
+|---|---|
+| [RoDesignerAI/roblox-skills](https://github.com/RoDesignerAI/roblox-skills) | vseh 27: potek izdelave, raziskava trga, videz, efekti, objava. Mestoma oglašuje plačljivi dodatek, ki ga ne potrebuješ |
+| [nonlooped/roblox-suite](https://github.com/nonlooped/roblox-suite) | 4: shranjevanje, omrežje, nakupi, testi |
 
-```bash
-claude plugin marketplace add RoDesignerAI/roblox-skills
-claude plugin install roblox-skills@roblox-skills
-```
-
-Vsi štirje imajo licenco MIT. Hitro iskanje po sumljivih ukazih ni našlo težav, celotne kode pa nisem pregledal.
+Paketov [MSayib](https://github.com/MSayib/roblox-dev-skill) in [AshExplained](https://github.com/AshExplained/roblox-skills) nisem dodal, ker se prekrivajo z zgornjima. Vsi imajo licenco MIT. Hitro iskanje po sumljivih ukazih ni našlo težav, celotne kode paketov pa nisem pregledal.
 
 **Previdno z modeli iz trgovine Creator Store:** lahko vsebujejo skrite skripte. Pred uporabo naj Claude v njih poišče vse skripte in jih odstrani.
 
@@ -37,97 +30,51 @@ Vsi štirje imajo licenco MIT. Hitro iskanje po sumljivih ukazih ni našlo teža
 
 Prompti so v angleščini, ker so v njej tudi vsi Robloxovi izrazi. Uporabi enega naenkrat. Naslednjega pošlji šele, ko prejšnji del deluje.
 
-### Prompt 1: temelji
+### Prompt 1: prvi zagon v Studiu
 
 ```text
-We are building an original Roblox game, working title "Launch For Beasts".
+Read roblox/igra/README.md and the code in roblox/igra. The place file PokeAGiant.rbxl is open in Studio.
 
-PITCH: Launch yourself from a catapult, steer in the air, land on a beast and ride it home to your pen, where it earns coins every second.
-CORE LOOP: train power -> launch -> steer -> land on a beast -> ride it home past the zone boss -> pen earns coins -> upgrade -> reach the next island.
-AUDIENCE: all ages, phone first. Content must qualify for Minimal or Mild. No guns, no blood.
-SERVER: 6 players, 6 pens, one lane of floating islands.
+The logic was tested outside Roblox. Physics, UI, camera and saving were NOT. Test them now:
+1. Press Play. Report every error and warning from the console.
+2. Play the first 3 minutes as a new player on a phone preset. Give the real time of: first poke, first trapped giant, first shoes.
+3. Check: the beam points the right way, signs are readable from the lane, giants run smoothly and face the player, no button hides behind the thumbstick or the jump button.
+4. Get caught on purpose, fall off, and reset the character during a chase. The game must recover each time.
+5. Start a local server with 2 players and check that each sees the other's chase.
 
-HARD RULES
-- Server owns power, coins, rolls, inventory and purchases. The client only sends intent. Validate and rate-limit every remote.
-- All balance numbers live in ModuleScripts under ReplicatedStorage/Config. No magic numbers in logic.
-- Every animal, island, name, icon and UI element is original. Do not copy Snipe For Animals or any other game.
-- Look up current APIs in the official docs before using them.
-- Never say something works unless you ran a playtest and read the console.
-
-First inspect the open place. Then write docs/brief.md and docs/plan.md with small tasks, each with a done-check. Do not build yet. Show me the plan.
+Fix what is broken, run lune run tests/sim and lune run tests/play, and show me a table: verified, failed, not tested.
 ```
 
-### Prompt 2: občutek meta
+### Prompt 2: občutek lova
 
 ```text
-Build ONLY the launch feel, as a greybox with plain parts. No coins, no shop, no UI except the meter.
+Make the chase in roblox/igra feel scary-funny. Do not change the economy.
 
-- Tap to start a power meter, tap again to launch. Green zone = PERFECT.
-- The player's character flies in an arc for 3-4 seconds. Distance depends on power and meter accuracy.
-- Light steering in the air: drag on phone, A/D on PC, thumbstick on gamepad. It must also work with no steering at all.
-- Rings in the air give a small extra boost.
-- Chase camera with a slight FOV kick at launch, then a short settle on landing.
-- Land near a placeholder beast -> mount it -> ride home in 8-15 seconds.
-- From landing back to the next possible launch: under 20 seconds in total.
+- The giant wakes with a clear beat: eyes open, it roars, the ground shakes, then it runs.
+- Heavy footsteps that get louder as it gets closer.
+- When it catches you: it swallows you, waits half a second, spits you to your pad. Under 2 seconds in total.
+- When you make it home: the gate slams, the giant bumps into it, coins burst out.
+- Nothing may block the view on a phone. Add a "reduced effects" setting.
 
-Playtest on a phone preset and on PC. Report time from tap to landing, any console errors, and three things that feel weak. Then stop so I can try it.
+Playtest five chases, tell me which moment feels weakest, then stop so I can try it.
 ```
 
-### Prompt 3: denar, moč in ograda
+### Prompt 3: videz
 
 ```text
-Add the economy on top of the approved launch.
+Replace the simple parts in roblox/igra with final art. Keep the map layout and all sizes that affect gameplay. Style: chunky, bright, studded toy look, floating islands in a blue sky.
 
-- Training: pulling the catapult band adds power, with a visible +N popup on every pull.
-- Pens: 8 slots at start. Beasts earn coins per second. The total is shown above each pen for everyone.
-- 8 catapults, 2 islands, 12 beasts, 5 sizes, 4 mutations. One roll table drives the rolls, labels and effects.
-- Offline earnings capped at 8 hours, with a "You earned ..." screen on return.
-- Saving with session locking, retries and autosave. Test: play, leave, rejoin, compare all values.
-
-Write a simulation script for three bots: active, casual (10 min/day) and idle. Targets:
-- first upgrade before 0:25
-- island 2 between 4 and 6 minutes
-- the active bot never goes longer than 6 minutes without a purchase or unlock in the first hour
-- the idle bot always earns less than the casual bot
-Tune the config until all targets pass and show me the results table.
-```
-
-### Prompt 4: prva minuta
-
-```text
-Build the first-minute experience for a brand new save.
-
-0-2s: spawn beside the catapult with one starter beast already earning in the pen.
-3s: one big arrow and one word, "TAP!".
-4-8s: first launch, guaranteed hit.
-8-15s: ride home, coins burst out.
-15-25s: the player has exactly enough for the first catapult. Arrow to the button.
-25-45s: second launch goes visibly further.
-45-60s: camera glances at the locked island 2 gate with a huge dragon silhouette behind it.
-~3 min: one guaranteed Rare beast with a full reveal.
-
-No popups, no daily reward, no sales offer in the first 3 minutes. Teach with arrows, not text. If a player is stuck for 8 seconds, show a hint.
-Always show three goals: next 30 seconds, next 10 minutes, this week.
-Log a funnel event for every step above with AnalyticsService.
-Playtest with a fresh save and give me the real timestamp of each step.
-```
-
-### Prompt 5: videz
-
-```text
-Now replace the greybox with final art. Style: chunky, bright, studded toy look, floating islands in a blue sky.
-
-- 6 islands, each with its own color family and one landmark visible from spawn: Meadow, Mushroom Forest, Ice Ridge, Volcano, Candy Land, Space.
+- 6 islands from Catalog.luau, each with its own color family and one landmark visible from spawn.
 - The far islands must be readable from the start line.
-- Show me 3 style options for ONE island and ONE beast first. Wait for my choice before making the rest.
-- Beasts: strong silhouettes, recognisable at 100 px. Bigger rarity = bigger shape and different silhouette, not only a new color.
+- Show me 3 style options for ONE island and ONE giant first. Wait for my choice before making the rest.
+- Giants: funny, sleepy, never bloody. Strong silhouettes, recognisable at 100 px. Bigger rarity = bigger shape and different silhouette, not only a new color.
 - UI: rounded blocks, thick black outline, darker bottom lip, white bold text. Green = buy, red X = close. Large touch targets.
 - Use StreamingEnabled and reuse meshes. Report frame rate on a low-end phone preset before and after.
 
 Scan every inserted Creator Store asset for scripts and remove them before use.
 ```
 
-### Prompt 6: razkritja in efekti
+### Prompt 4: razkritja in efekti
 
 ```text
 Add reveals and feedback.
@@ -143,29 +90,27 @@ Add reveals and feedback.
 Test with 6 players all revealing at once on a low-end phone preset.
 ```
 
-### Prompt 7: razlogi za vrnitev
+### Prompt 5: razlogi za vrnitev
 
 ```text
-Add retention systems, all built on existing mechanics:
+Add retention systems to roblox/igra. The chest, the 15-minute Golden Storm, the index, offline earnings, rebirth and the friend bonus already exist. Add:
 
-- Free chest every 5 minutes.
-- A 3-minute server event every 15 minutes with a visible countdown: Golden Storm, Giant Beast, Low Gravity.
+- Two more server events that rotate with Golden Storm: Giant Party (one huge giant that several players lead home together) and Low Gravity.
 - An egg that hatches tomorrow, and 3 daily quests that take about 10 minutes in total.
-- Index with rewards at 10, 20, 35 and 50 percent.
-- Rebirth that unlocks a new ability each time, not only a multiplier.
-- Friends: two players in one catapult fly further and both get a bonus. The game must stay complete for solo players.
-- A server-side event panel, restricted to my UserId, to start events and spawn a special beast.
+- Each rebirth unlocks a new ability. The first one, a shield, exists.
+- Decoy: a friend can distract your giant for 2 seconds and both get a bonus. The game must stay complete for solo players.
+- A server-side event panel, restricted to my UserId, to start events.
 
 Missing a day must never take anything away from the player.
 ```
 
-### Prompt 8: trgovina
+### Prompt 6: trgovina
 
 ```text
-Build the shop.
+Build the shop for roblox/igra.
 
-Passes: x2 Coins 149, x2 Training 149, Auto Train 199, +4 Pen Slots 199, VIP 299.
-Products: Starter Pack 49 (once, only after 10 minutes of play), coins 25/99/399, Recover Escaped Beast 15.
+Passes: x2 Cash 149, x2 Training 149, Auto Train 199, +4 Pen Slots 199, VIP 299.
+Products: Starter Pack 49 (once, only after 10 minutes of play), cash packs 25/99/399, Trap The Giant That Got Away 15.
 
 - Read prices at runtime with MarketplaceService. Never hard-code a price in the UI.
 - Grant products only through ProcessReceipt, safe against duplicate receipts and server crashes.
@@ -176,7 +121,7 @@ Products: Starter Pack 49 (once, only after 10 minutes of play), coins 25/99/399
 Test every product, a failed purchase, and leaving during a purchase.
 ```
 
-### Prompt 9: pregled pred objavo
+### Prompt 7: pregled pred objavo
 
 ```text
 Act as a strict reviewer. Do not fix anything yet.
@@ -193,5 +138,5 @@ Give me one table: verified (with evidence), failed, not tested. Then list the f
 Here are this week's numbers: [play-through rate, first play bounce, D1, D7, session time, funnel, top 5 errors].
 
 Find the single biggest leak in this order: first minute, D1, D7, monetization. Propose ONE change, say which number should move and by how much, and what result would prove you wrong.
-Then plan this week's content drop using only existing systems: one new beast family, one event, one small quality of life fix.
+Then plan this week's content drop using only existing systems: one new giant family, one event, one small quality of life fix.
 ```

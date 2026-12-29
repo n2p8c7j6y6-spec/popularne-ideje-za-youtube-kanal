@@ -1,12 +1,12 @@
 # Roblox igra: research in predlog
 
-Stanje: 29. december 2026. Prompti za izdelavo so v [PROMPTI.md](PROMPTI.md).
+Stanje: 29. december 2026. Prompti za izdelavo so v [PROMPTI.md](PROMPTI.md), prva različica igre pa v mapi [igra](igra/README.md).
 
 ## Kratko
 
 1. **Igra s tvojih slik je Snipe For Animals** (Marde Studios), objavljena 14. novembra 2026. V treh tednih je prišla med največje igre na Robloxu.
 2. **Mape ne kopirava ena na ena.** Roblox uradno piše, da iger, ki so preveč podobne obstoječim, ne priporoča več prednostno. Obdrživa obliko (dolga proga s conami in ograde na začetku), vse ostalo je najino.
-3. **Najina novost:** namesto da streljaš ali mečeš hrano, **s katapultom izstreliš sebe**, med letom krmiliš, pristaneš na zveri in jo odjahaš domov.
+3. **Najina novost:** zbudiš spečega velikana in bežiš domov. **Velikan, ki te lovi, je nagrada:** če prideš v svojo ogrado, je ujet in ti služi denar. Prejšnji predlog s katapultom sem opustil, ker take igre že obstajajo.
 4. **Prvih 10 sekund je najpomembnejših.** Uspešnice dajo prvo nagrado po 2 do 27 sekundah.
 5. **Te igre hitro padejo.** Throw Food For Animals je v petih tednih padla z 294.000 na 25.000 igralcev. Dogodki in posodobitve za prve štiri tedne morajo biti pripravljeni pred objavo.
 6. **Nova igra najprej ne doseže otrok.** Do preverjanja jo vidijo samo igralci s potrjeno starostjo 16+. To je treba načrtovati od začetka.
@@ -17,10 +17,11 @@ Stanje: 29. december 2026. Prompti za izdelavo so v [PROMPTI.md](PROMPTI.md).
 |---|---|
 | **A** | Uradna Robloxova dokumentacija |
 | **B** | Izmerjeno iz javnih Robloxovih podatkov 22. decembra 2026 (meritve paketa RoDesigner, ne moje) |
+| **B\*** | Moja meritev iz javnih Robloxovih podatkov 29. decembra 2026 okoli 22. ure UTC |
 | **C** | Wikiji, novice in sledilniki, ki si pogosto nasprotujejo |
 | **D** | Moj predlog ali presoja, še ne preizkušeno |
 
-**Česa nisem mogel narediti:** YouTube in roblox.com sta iz te seje blokirana. Videov zato **nisem gledal**. Za 20 videov sem prebral naslove, oglede, opise in poglavja, ne pa celotne vsebine. Tudi igre nisem igral. Opiram se na tvoje slike, dokumentacijo in meritve.
+**Česa nisem mogel narediti:** YouTube zahteva prijavo, zato videov **nisem gledal**. Za 20 videov sem prebral naslove, oglede, opise in poglavja, ne pa celotne vsebine. Tudi igre nisem igral. Opiram se na tvoje slike, dokumentacijo in meritve.
 
 ---
 
@@ -53,7 +54,19 @@ Stanje: 29. december 2026. Prompti za izdelavo so v [PROMPTI.md](PROMPTI.md).
 
 Vrh igre Snipe For Animals različni viri navajajo med 194.000 in 860.000 (C), zato mu ne zaupam.
 
-**Nauk:** sama kopija propade. Uspe znana oblika z **novim glagolom**. Glagoli *throw*, *snipe*, *steal*, *kick* in *jump* so že zasedeni.
+### Sveže stanje (B\*)
+
+| Igra | Igralcev hkrati | Kaj pove |
+|---|---|---|
+| Steal An Egg | 351.900 | Ukradeš jajce in bežiš domov. Po petih mesecih še vedno prva |
+| Steal a Brainrot | 270.000 | Tudi tu nosiš plen domov pod pritiskom |
+| Chop a Tree and Grow an Egg | 172.900 | 98 % všečkov, plen neseš domov, preden ga kdo vzame |
+| Snipe For Animals | 95.800 | Teden prej 172.000 |
+| Drag a Zombie Home | 13.000 | Stara 24 dni |
+| Launch Yourself For Eggs | 9.100 | Moja prejšnja ideja, že narejena |
+| Roar, Yell, Whistle, Magnet, Golf … For Animals | večinoma 0–50 | Samo zamenjan glagol ne zadošča |
+
+**Nauk:** nov glagol na isti igri skoraj vedno propade. Najbolje držijo igre, kjer **bežiš domov in lahko plen izgubiš**. Na tem stoji najina ideja.
 
 ---
 
@@ -96,24 +109,22 @@ Na YouTubu boš slišal, da je dober D1 40 %. Po GameAnalytics take številke ve
 
 En razvijalec je v svoji igri izmeril, da se je naslednji dan vrnilo 1,7 % tistih, ki so odšli v prvi minuti, in 11,4 % tistih, ki so ostali vsaj 20 minut (CCU Lab, ena igra).
 
-**Najin načrt (D):**
+**Kako je v najini igri:**
 
 | Čas | Kaj se zgodi |
 |---|---|
-| 0–2 s | Stojiš ob katapultu, v ogradi že imaš eno žival, ki služi |
-| 3 s | Velika puščica in ena beseda: **TAP!** |
-| 4–8 s | Prvi izstrelek. Zadetek je zagotovljen |
-| 8–15 s | Odjahaš žival domov, kovanci letijo |
-| 15–25 s | Imaš točno dovolj za prvo nadgradnjo |
-| 25–45 s | Drugi izstrelek gre vidno dlje |
-| 45–60 s | Za zaprtimi vrati druge cone vidiš senco ogromnega zmaja |
-| 3 min | Zagotovljena prva redka žival z veliko animacijo |
+| 0 s | V ogradi že stoji en velikan in služi |
+| 1 s | Svetleča črta pokaže najbližjega spečega velikana: **Poke a sleeping giant!** |
+| okoli 5 s | Zbudiš ga: **IT WOKE UP! RUN HOME!** Prvi je namenoma počasen |
+| okoli 9 s | Prvi velikan je ujet (izmerjeno v preizkusu z navideznim igralcem) |
+| okoli 40 s | Prvi boljši čevlji (simulacija) |
+| okoli 4 min | Drugi otok (simulacija) |
 
 Brez okna s pravili, brez dnevne nagrade čez cel zaslon in brez ponudbe za nakup v prvih treh minutah.
 
 ### Vedno trije cilji na zaslonu
 
-- **Zdaj (30 s):** »Še 120 kovancev do boljšega katapulta.«
+- **Zdaj (30 s):** »Še 120 kovancev do boljših čevljev.«
 - **Danes (10 min):** »Še 400 moči do Ledene cone.«
 - **Ta teden:** »Zbirka: 14/60. Nagrada pri 20.«
 
@@ -146,49 +157,38 @@ Dogodki v živo močno dvignejo število igralcev ([Tubefilter](https://www.tube
 
 ## 4. Najina igra (D)
 
-**Delovno ime: Launch For Beasts.** Izstreli se. Ukroti zver. Odjahaj jo domov.
+**Delovno ime: Poke A Giant.** Zbudi velikana. Beži domov. Tvoj je.
 
-### Kaj je novo
+### Kaj je drugače
 
-| | Snipe / Throw igre | Najina igra |
-|---|---|---|
-| Dejanje | Izstreliš nekaj in gledaš | **Izstreliš sebe in krmiliš** |
-| Spretnost | En dotik | En dotik + krmiljenje + pristanek |
-| Pot domov | Žival se pojavi v ogradi | **Jahaš jo, med tabo in ogrado so ovire** |
-| Napetost | Skoraj je ni | Šef cone te lovi do vrat |
-| Prijatelji | Igrate drug ob drugem | Dva v enem katapultu letita dlje in si razdelita bonus |
+| | Snipe / Throw igre | Steal An Egg | Najina igra |
+|---|---|---|---|
+| Dejanje | Ustreliš in gledaš | Vzameš jajce in bežiš | **Zbudiš velikana in bežiš pred njim** |
+| Nagrada | Žival se pojavi v ogradi | Jajce, ki ga neseš | **Tisti, ki te lovi** |
+| Napetost | Skoraj je ni | Lovijo te | Boljši velikan je hitrejši, zato tvegaš več |
+| Neuspeh | Zgrešiš | Izgubiš jajce | Velikan te izpljune, dobiš tolažilni denar in takoj poskusiš znova |
 
-Iskanje ni našlo igre z vsem tem skupaj. Obstajata pa »Catch and Ride a Pet!« (jahanje domov) in »Jump for Animals!«. Pred objavo je treba preveriti še v Robloxovem iskalniku.
+**Ali že obstaja?** V Robloxovem iskalniku sem 29. 12. preveril 11 iskanj (poke the giant, chased by giants, trap a giant …). Našel sem le zelo majhne podobne igre: Bait A Monster (0 igralcev), Steal A Giant (4), Lure Sea Monsters (8). Nisem jih igral, zato **ne morem zagotoviti, da je ideja povsem nova**. Tek domov si deli s Steal An Egg.
 
 ### Zanka in nabiranje moči
 
-1. **Treniraj:** vlečeš elastiko katapulta. Vsak poteg = +moč.
-2. **Izstreli:** ujameš zeleno polje na merilniku. Moč določa daljavo.
-3. **Krmili:** med 3- do 4-sekundnim letom loviš obroče za dodaten met in srečo.
-4. **Pristani:** velikost in redkost zveri sta vidni že iz zraka, zato izbiraš med varno in tvegano.
-5. **Odjahaj domov:** 8 do 15 sekund. Če te šef ujame, zver pobegne, tolažilno nagrado pa obdržiš.
-6. **Ograda služi** → nadgradiš katapult, sedlo in ogrado → nova cona.
-
-**Pravilo pravičnosti:** krmiljenje da bonus, nikoli ni pogoj. Tudi mlajši igralec s samo enim dotikom mora normalno napredovati.
+1. **Treniraj** na modri plošči. Moč pomeni hitrost.
+2. **Izberi velikana.** Ime, redkost in zaslužek vidiš, še preden ga zbudiš.
+3. **Zbudi ga in beži.** Rumene plošče na poti te pospešijo.
+4. **V svoji ogradi ga ujameš.** Služi vsako sekundo, tudi ko te ni.
+5. **Kupi boljše čevlje** in povečaj ogrado, nato gremo na naslednji otok.
 
 ### Mapa
 
-Ista razporeditev kot na tvojih slikah, z lastnim svetom: **lebdeči otoki**, povezani z mostovi, namesto zelenega kanjona. Predlagam 6 otokov ob objavi:
+Ista oblika kot na tvojih slikah: ograde na začetku, dolga proga naprej. Svet je najin: šest lebdečih otokov (travnik, gobe, led, vulkan, sladkarije, vesolje).
 
-1. Travnik
-2. Gobji gozd
-3. Ledeni greben
-4. Vulkan
-5. Sladka dežela
-6. Vesolje
+### Že narejeno
 
-Zadnji se vidi že s starta kot sijoč otok na nebu. Strežnik za 6 igralcev in 6 ograd; mediana na lestvicah je 16 igralcev, igre tega tipa pa imajo 5 do 7.
+6 otokov, 36 velikanov, 5 velikosti, 4 mutacije, 12 parov čevljev, trening, trofeje za moč, zbirka, brezplačna skrinja, Golden Storm vsakih 15 minut, zaslužek v odsotnosti, rebirth, bonus za prijatelje, shranjevanje.
 
-### Prva različica
+### Še manjka
 
-**Noter:** 6 otokov, 36 zveri, 5 velikosti, 4 mutacije, 8 katapultov, zbirka, zaslužek v odsotnosti, brezplačna skrinja, en dogodek na 15 minut, rebirth, trgovina, shranjevanje, merjenje.
-
-**Pozneje:** menjava, klani, hišice, sezonska karta, kraja med igralci.
+Pravi 3D modeli, zvoki in animacije, trgovina, dnevne naloge, ikona in sličice.
 
 ---
 
@@ -207,7 +207,7 @@ Uspešne igre imajo običajno 4 do 8 trajnih nakupov. Najpogostejše cene so 99,
 | +4 mesta v ogradi | 199 | trajno |
 | Začetni paket | 49 | enkrat, po 10 minutah igre |
 | Kovanci | 25 / 99 / 399 | večkrat |
-| Reši zver, ko ti pobegne | 15 | večkrat |
+| Ujemi velikana, ki ti je pobegnil | 15 | večkrat |
 
 - Ponudbo pokaži **takrat, ko jo igralec potrebuje**, na primer več mest, ko je ograda polna.
 - **Video za nagrado** je možen od 2.000 različnih obiskovalcev na mesec, z nekaj pogoji (A).
@@ -244,11 +244,11 @@ Najina igra nima pušk, kar olajša nizko oceno vsebine.
 
 | Faza | Kaj nastane | Naprej gremo, ko |
 |---|---|---|
-| 1. Občutek | Siva mapa, katapult, let, ena zver, jahanje | se petim prijateljem zdi met zabaven **brez** nagrad |
-| 2. Zanka | Denar, moč, ograda, 2 otoka, shranjevanje | nov igralec brez razlage pride do 2. otoka |
-| 3. Videz | Prave zveri, otoki, efekti, zvok, gumbi | teče gladko na šibkem telefonu |
-| 4. Zadržanje | Zbirka, skrinja, dogodek, rebirth, zaslužek v odsotnosti | testni igralci ostanejo vsaj 10 min |
-| 5. Objava | Trgovina, 5 sličic, merjenje, preverjanje 16+ | nakup in shranjevanje sta preizkušena v živo |
+| 1. Koda | Mapa, lov, ograde, ekonomija, shranjevanje | **narejeno**, preizkušeno zunaj Robloxa |
+| 2. Občutek | Prvi preizkus v Roblox Studiu in na telefonu | se petim prijateljem zdi beg zabaven |
+| 3. Videz | Pravi velikani, otoki, efekti, zvok | teče gladko na šibkem telefonu |
+| 4. Zadržanje | Dnevne naloge, posebni dogodki | testni igralci ostanejo vsaj 10 min |
+| 5. Objava | Trgovina, sličice, preverjanje 16+ | nakup in shranjevanje sta preizkušena v živo |
 | 6. Prve 4 tedne | Vsak teden nova vsebina, ob sobotah dogodek | – |
 
 Po objavi popravljaj v tem vrstnem redu: **prva minuta → vrnitev naslednji dan → 7. dan → zaslužek**.
