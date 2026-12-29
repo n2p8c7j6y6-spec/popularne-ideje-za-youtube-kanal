@@ -1,0 +1,13 @@
+{
+  "name": "PokeAGiant",
+  "tree": {
+    "$className": "DataModel",
+    "ReplicatedStorage": { "Shared": { "$path": "src/shared" } },
+    "ServerScriptService": { "Server": { "$path": "src/server" } },
+    "StarterPlayer": {
+      "StarterPlayerScripts": { "Client": { "$path": "src/client" } }
+    },
+    "Players": { "$properties": { "RespawnTime": 1.5 } },
+    "Workspace": { "$properties": { "FallenPartsDestroyHeight": -80, "StreamingEnabled": false } }
+  }
+}
